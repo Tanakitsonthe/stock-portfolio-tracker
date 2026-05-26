@@ -3,6 +3,7 @@ export type Position = {
   name: string;
   shares: number;
   avgCost: number; // USD per share
+  sector: string;
 };
 
 export type Quote = {
@@ -21,10 +22,10 @@ export type PositionWithQuote = Position & {
 
 // NUT's portfolio — แก้ตรงนี้ได้เลย
 export const PORTFOLIO: Position[] = [
-  { symbol: "NVDA", name: "NVIDIA",          shares: 10,  avgCost: 120 },
-  { symbol: "AAPL", name: "Apple",           shares: 5,   avgCost: 180 },
-  { symbol: "TSLA", name: "Tesla",           shares: 8,   avgCost: 200 },
-  { symbol: "BTC-USD", name: "Bitcoin",      shares: 0.1, avgCost: 60000 },
+  { symbol: "NVDA", name: "NVIDIA",      shares: 10,  avgCost: 120 },
+  { symbol: "AAPL", name: "Apple",       shares: 5,   avgCost: 180 },
+  { symbol: "TSLA", name: "Tesla",       shares: 8,   avgCost: 200 },
+  { symbol: "BTC-USD", name: "Bitcoin",  shares: 0.1, avgCost: 60000 },
 ];
 
 export async function fetchQuote(symbol: string): Promise<Quote | null> {
